@@ -1,0 +1,28 @@
+============================================================
+GLOBAL EARTHQUAKES DATA ANALYSIS (2020-2026) - SUMMARY
+============================================================
+
+1. DATASET OVERVIEW
+   - Period       : 2020-01-01 to 2026-07-14 (2026 is partial: 992 records)
+   - Raw Shape    : (11808, 21)
+   - Cleaned Shape: (11808, 31) -> data/processed/earthquakes_cleaned.csv
+   - Integrity    : 0 duplicate rows, 0 duplicate IDs, 0 nulls in core columns.
+
+2. KEY CLEANING DECISIONS
+   - Missing quality metrics flagged with *_missing (original NaNs preserved).
+   - Missing mag_category (2,981 rows) labeled explicitly as "Unknown".
+   - Outliers in mag and depth flagged via IQR and kept (real seismic events).
+   - Region names standardized; domain checks logged in changelog.txt.
+
+3. STATISTICAL & EDA HIGHLIGHTS
+   - Magnitude (mag) : mean = 5.32, median = 5.20, range = [5.0, 8.8]
+   - Depth (km)      : mean = 50.81, median = 10.44, max = 676.47 (right-skewed)
+   - Correlation     : depth vs mag -> Pearson r = 0.095 | Spearman rho = 0.034
+   - ANOVA Test      : mag ~ depth_band -> F = 45.878, p = 1.42e-20
+   - Chi-Square Test : mag_category vs depth_band -> chi2 = 104.93, dof = 10, p = 5.58e-18
+
+4. METHODOLOGICAL NOTE
+   - Lower count in 2026 reflects partial data collection up to July 14.
+   - Statistical significance in a large sample (n=11,808) does not imply
+     strong practical effect size or causation.
+============================================================

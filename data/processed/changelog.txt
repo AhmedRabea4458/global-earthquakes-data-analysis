@@ -1,0 +1,11 @@
+Raw shape: (11808, 21) (period: 2020-01-01 to 2026-07-14; 2026 partial)
+Dropped 0 duplicate rows and 0 duplicate ids
+Parsed time (UTC), derived year/month/month_name, cast key text cols to category
+Added *_missing flags for: ['nst', 'gap', 'dmin', 'rms', 'horizontalError', 'magError'] (kept original NaNs)
+Checks -> bad_lat=0, bad_lon=0, neg_depth=0, bad_gap=0, future=0, mag<=0=0
+Removed 0 invalid/missing-core rows; clipped depth>=0; gap>360->NaN
+mag_category: mapped 'Below 5.0' -> '5.0-5.5' (no mag < 5.0 found)
+Standardized region names & merged 'south of the Fiji Islands' -> 'Fiji'
+mag_outlier flagged via IQR: 406 rows (kept)
+depth_outlier flagged via IQR: 1455 rows (kept)
+Final cleaned shape: (11808, 31)
